@@ -1,7 +1,68 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A Moment Together — ASCII Memory</title>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#160b20">
+<title>Love Worldwide — A Moment Together</title>
 <style>
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#050e19;color:#d9efff;font:16px system-ui,sans-serif;background-image:radial-gradient(ellipse at 20% 0%,#12364d,transparent 55%),linear-gradient(#76caff09 1px,transparent 1px);background-size:auto,100% 5px}main{max-width:1160px;margin:auto;padding:clamp(24px,5vw,68px) 20px}header{text-align:center;padding:16px 0 40px}.eyebrow,footer,.tag{font:12px Consolas,monospace;letter-spacing:.18em;color:#84d4ff}h1{font:clamp(38px,7vw,80px) Georgia,serif;margin:12px 0;color:#e3f5ff}header p,.details p{color:#a4c4d9}.line{width:90px;height:1px;background:#6acaff;margin:20px auto}.layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:22px;align-items:start}.card{background:#0b1b2b;border:1px solid #24516d;border-radius:16px;overflow:hidden;box-shadow:0 16px 38px #0006}.card video{display:block;width:100%;background:#050e19}.vertical video{max-height:70vh;aspect-ratio:9/16;object-fit:contain}.details{padding:20px}.details h2{font:26px Georgia,serif;margin:8px 0}.details p{font-size:14px}.details a{display:inline-block;color:#a8e2ff;border:1px solid #39769a;border-radius:24px;padding:9px 14px;text-decoration:none;font-size:14px}.details a:hover{background:#163c55}footer{text-align:center;margin-top:35px;letter-spacing:.08em}@media(max-width:700px){.layout{grid-template-columns:1fr}}
-</style></head><body><main><header><div class="eyebrow">MEMORY ARCHIVE / 001</div><h1>A Moment Together</h1><div class="line"></div><p>An animated ASCII portrait with a cyan terminal reveal.</p></header><div class="layout">
-<section class="card"><video controls playsinline preload="metadata" src="Moment-Together.mp4"></video><div class="details"><div class="tag">01 / LANDSCAPE</div><h2>ASCII portrait</h2><p>1280 × 720 · 10 seconds · with music</p><a href="Moment-Together.mp4" download>Download video</a></div></section>
-<section class="card vertical"><video controls playsinline preload="metadata" src="Moment-Together-Vertical.mp4"></video><div class="details"><div class="tag">02 / VERTICAL</div><h2>Terminal reel</h2><p>720 × 1280 · 10 seconds · with music</p><a href="Moment-Together-Vertical.mp4" download>Download video</a></div></section></div><footer>ASCII MEMORY / END OF TRANSMISSION</footer></main></body></html>
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#160b20;color:#fff1e6;font-family:system-ui,sans-serif}
+.stage{position:relative;width:100%;height:100vh;height:100dvh;overflow:hidden;display:grid;place-items:center;background:radial-gradient(ellipse at center,#662b43,#160b20 70%)}
+#ambient{position:absolute;inset:-5%;width:110%;height:110%;filter:blur(38px) brightness(.7);pointer-events:none}
+.shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#10091a33,transparent 35%,transparent 65%,#10091a33)}
+#film{position:relative;display:block;width:100%;height:100%;object-fit:contain;z-index:1;outline:none}
+.controls{position:absolute;z-index:2;right:max(16px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:8px;padding:8px;background:#1b1026cc;border:1px solid #eaa4af55;border-radius:32px;backdrop-filter:blur(14px);box-shadow:0 8px 24px #0005}
+button{color:#ffe9e0;background:#ffffff0e;border:1px solid #ffffff26;border-radius:24px;padding:10px 14px;font:600 14px system-ui,sans-serif;cursor:pointer}
+button:hover,button:focus-visible{background:#ffffff25;outline:2px solid #ffb1be;outline-offset:2px}
+button svg{width:19px;height:19px;display:block;fill:currentColor}
+#sound{color:#230f22;background:#ffc2c8;border-color:#ffc2c8}
+@media(max-width:600px){.controls{right:12px;bottom:max(12px,env(safe-area-inset-bottom));padding:6px;gap:5px}button{padding:9px 11px}}
+@media(prefers-reduced-motion:reduce){#ambient{display:none}}
+</style>
+</head>
+<body>
+<main class="stage" id="stage" aria-label="Love Worldwide video experience">
+<canvas id="ambient" width="320" height="180" aria-hidden="true"></canvas>
+<div class="shade" aria-hidden="true"></div>
+<video id="film" src="Love-Worldwide.mp4" playsinline autoplay muted loop preload="auto" aria-label="I love you in 36 languages"></video>
+<div class="controls" aria-label="Video controls">
+<button id="play" type="button" aria-label="Pause video">Pause</button>
+<button id="sound" type="button" aria-label="Enable sound">Enable sound</button>
+<button id="full" type="button" aria-label="Enter fullscreen">Fullscreen</button>
+</div>
+</main>
+<script>
+const film=document.getElementById('film'),stage=document.getElementById('stage');
+const play=document.getElementById('play'),sound=document.getElementById('sound'),full=document.getElementById('full');
+const canvas=document.getElementById('ambient'),ctx=canvas.getContext('2d');
+function paint(){
+ if(film.readyState>=2 && ctx && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const w=canvas.width,h=canvas.height,ratio=Math.max(w/film.videoWidth,h/film.videoHeight);
+  const dw=film.videoWidth*ratio,dh=film.videoHeight*ratio;
+  ctx.drawImage(film,(w-dw)/2,(h-dh)/2,dw,dh);
+ }
+ requestAnimationFrame(paint);
+}
+function sync(){
+ play.textContent=film.paused?'Play':'Pause';
+ play.setAttribute('aria-label',film.paused?'Play video':'Pause video');
+ sound.textContent=film.muted?'Enable sound':'Mute';
+ sound.setAttribute('aria-label',film.muted?'Enable sound':'Mute sound');
+}
+play.addEventListener('click',()=>{if(film.paused)film.play().catch(()=>{});else film.pause()});
+sound.addEventListener('click',()=>{film.muted=!film.muted;if(!film.muted&&film.paused)film.play().catch(()=>{});sync()});
+full.addEventListener('click',async()=>{
+ try{
+  if(document.fullscreenElement)await document.exitFullscreen();
+  else if(stage.requestFullscreen)await stage.requestFullscreen();
+  else if(film.webkitEnterFullscreen)film.webkitEnterFullscreen();
+ }catch(e){}
+});
+document.addEventListener('fullscreenchange',()=>{full.textContent=document.fullscreenElement?'Exit fullscreen':'Fullscreen'});
+film.addEventListener('play',sync);film.addEventListener('pause',sync);film.addEventListener('volumechange',sync);
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)film.pause();
+film.play().catch(sync);sync();requestAnimationFrame(paint);
+</script>
+</body>
+</html>
