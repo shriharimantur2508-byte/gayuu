@@ -1,14 +1,60 @@
-﻿<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Love in Every Letter</title>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#170d20">
+<title>A Birthday for You</title>
 <style>
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#030b13}main{width:100%;height:100vh;height:100dvh;display:grid;place-items:center;background:radial-gradient(ellipse,#16344a,#030b13 75%)}video{display:block;width:100%;height:100%;object-fit:contain;outline:none}
-</style></head><body><main><video id="film" src="Love-Worldwide.mp4?v=clean1" autoplay playsinline loop preload="auto" aria-label="Animated multilingual portrait"></video></main>
+*{box-sizing:border-box}
+html{background:#170d20;color:#ffecd9;font-family:system-ui,sans-serif}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#563044 0%,transparent 49%),radial-gradient(ellipse at 0% 85%,#322341 0%,transparent 45%),#170d20;overflow-x:hidden}
+.sky{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.spark{position:absolute;width:3px;height:3px;border-radius:50%;background:#ffd6a2;box-shadow:0 0 9px #ffb97c;animation:twinkle var(--speed) ease-in-out infinite alternate;opacity:.5}
+@keyframes twinkle{from{opacity:.16;transform:translateY(0) scale(.75)}to{opacity:.8;transform:translateY(-13px) scale(1.25)}}
+main{position:relative;max-width:1240px;margin:auto;padding:clamp(25px,4vw,58px) clamp(16px,4vw,56px) 28px;display:flex;flex-direction:column;align-items:center;min-height:100vh;justify-content:center}
+header{text-align:center;margin-bottom:clamp(22px,3vw,38px)}
+.eyebrow,.edition{font-size:11px;font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:#e5b98e}
+.eyebrow{display:flex;align-items:center;justify-content:center;gap:12px}
+.eyebrow:before,.eyebrow:after{content:"";width:32px;height:1px;background:#d8a779}
+h1{font:italic 400 clamp(38px,7vw,88px)/1.05 Georgia,serif;letter-spacing:-.045em;margin:14px 0 9px;color:#ffe5c5;text-shadow:0 0 38px #e6a77845}
+header p{margin:0;color:#e1c4ba;font:400 clamp(15px,2vw,20px)/1.5 Georgia,serif}
+.frame{width:100%;padding:7px;border:1px solid #c99b715e;border-radius:19px;background:linear-gradient(145deg,#6e475655,#271b3055);box-shadow:0 24px 75px #09030c88,0 0 45px #cd8c6325}
+.screen{overflow:hidden;border-radius:12px;background:#050b13;position:relative;line-height:0}
+video{display:block;width:100%;height:auto;max-height:65vh;aspect-ratio:16/9;object-fit:contain;outline:none;background:#050b13}
+.caption{display:flex;align-items:center;justify-content:center;gap:12px;padding:14px 8px 8px;color:#e5bfa5;font-size:12px;letter-spacing:.12em}
+.caption span{color:#ffd19c;font-size:15px}
+footer{text-align:center;margin-top:clamp(22px,3vw,37px);max-width:680px}
+footer p{font:italic 400 clamp(17px,2.4vw,25px)/1.5 Georgia,serif;color:#f1d2b8;margin:8px 0 0}
+.heart{display:inline-block;color:#f0a6a3;animation:beat 2.4s ease-in-out infinite}
+@keyframes beat{50%{transform:scale(1.15)}}
+@media(max-width:600px){main{min-height:100dvh;padding:26px 12px;justify-content:center}.frame{padding:4px;border-radius:13px}.screen{border-radius:9px}.caption{font-size:10px;letter-spacing:.08em;padding:10px 4px 6px}video{max-height:none}header{margin-bottom:22px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true" id="sky"></div>
+<main>
+<header><div class="eyebrow">A little birthday surprise</div><h1>Happy Birthday, My Love</h1><p>For the one who makes every moment special.</p></header>
+<section class="frame" aria-label="Birthday memory video">
+<div class="screen"><video id="film" src="Love-Worldwide.mp4?v=birthdaycard1" autoplay playsinline loop preload="auto" aria-label="Animated multilingual portrait"></video></div>
+<div class="caption"><span aria-hidden="true">✦</span> OUR MOMENT, IN EVERY LETTER <span aria-hidden="true">✦</span></div>
+</section>
+<footer><div class="edition">Made for you <span class="heart" aria-hidden="true">♥</span></div><p>May your year be filled with joy, laughter, and all the love in the world.</p></footer>
+</main>
 <script>
+const sky=document.getElementById('sky');
+for(let i=0;i<55;i++){
+ const s=document.createElement('i');s.className='spark';
+ s.style.left=((i*73.37+11)%100)+'%';s.style.top=((i*41.19+3)%100)+'%';
+ s.style.setProperty('--speed',(2.5+(i%7)*.45)+'s');s.style.animationDelay=(-i*.21)+'s';sky.appendChild(s);
+}
 const film=document.getElementById('film');
-film.muted=false;film.volume=1;
-function start(){film.muted=false;film.play().catch(()=>{});}
-start();
-document.addEventListener('pointerdown',start);
-document.addEventListener('keydown',start);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)start()});
-</script></body></html>
+function autoplay(){film.muted=false;film.play().catch(()=>{film.muted=true;film.play().catch(()=>{});});}
+autoplay();
+function sound(){film.muted=false;film.play().catch(()=>{});}
+document.addEventListener('pointerdown',sound,{once:true});
+document.addEventListener('keydown',sound,{once:true});
+</script>
+</body>
+</html>
