@@ -1,69 +1,8 @@
-﻿<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#160b20">
-<title>Love in Every Letter — A Moment Together</title>
-<style>
-*{box-sizing:border-box}
-html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#160b20;color:#fff1e6;font-family:system-ui,sans-serif}
-.stage{position:relative;width:100%;height:100vh;height:100dvh;overflow:hidden;display:grid;place-items:center;background:radial-gradient(ellipse at center,#662b43,#160b20 70%)}
-#ambient{position:absolute;inset:-5%;width:110%;height:110%;filter:blur(38px) brightness(.7);pointer-events:none}
-.shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#10091a33,transparent 35%,transparent 65%,#10091a33)}
-#film{position:relative;display:block;width:100%;height:100%;object-fit:contain;z-index:1;outline:none}
-.controls{position:absolute;z-index:2;right:max(16px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:8px;padding:8px;background:#1b1026cc;border:1px solid #eaa4af55;border-radius:32px;backdrop-filter:blur(14px);box-shadow:0 8px 24px #0005}
-button{color:#ffe9e0;background:#ffffff0e;border:1px solid #ffffff26;border-radius:24px;padding:10px 14px;font:600 14px system-ui,sans-serif;cursor:pointer}
-button:hover,button:focus-visible{background:#ffffff25;outline:2px solid #ffb1be;outline-offset:2px}
-button svg{width:19px;height:19px;display:block;fill:currentColor}
-#sound{color:#230f22;background:#ffc2c8;border-color:#ffc2c8}
-@media(max-width:600px){.controls{right:12px;bottom:max(12px,env(safe-area-inset-bottom));padding:6px;gap:5px}button{padding:9px 11px}}
-@media(prefers-reduced-motion:reduce){#ambient{display:none}}
-</style>
-</head>
-<body>
-<main class="stage" id="stage" aria-label="Love in Every Letter video experience">
-<canvas id="ambient" width="320" height="180" aria-hidden="true"></canvas>
-<div class="shade" aria-hidden="true"></div>
-<video id="film" src="Love-Worldwide.mp4" playsinline autoplay muted loop preload="auto" aria-label="Moving portrait formed from I love you in 36 languages"></video>
-<div class="controls" aria-label="Video controls">
-<button id="play" type="button" aria-label="Pause video">Pause</button>
-<button id="sound" type="button" aria-label="Enable sound">Enable sound</button>
-<button id="full" type="button" aria-label="Enter fullscreen">Fullscreen</button>
-</div>
-</main>
-<script>
-const film=document.getElementById('film'),stage=document.getElementById('stage');
-const play=document.getElementById('play'),sound=document.getElementById('sound'),full=document.getElementById('full');
-const canvas=document.getElementById('ambient'),ctx=canvas.getContext('2d');
-function paint(){
- if(film.readyState>=2 && ctx && !matchMedia('(prefers-reduced-motion: reduce)').matches){
-  const w=canvas.width,h=canvas.height,ratio=Math.max(w/film.videoWidth,h/film.videoHeight);
-  const dw=film.videoWidth*ratio,dh=film.videoHeight*ratio;
-  ctx.drawImage(film,(w-dw)/2,(h-dh)/2,dw,dh);
- }
- requestAnimationFrame(paint);
-}
-function sync(){
- play.textContent=film.paused?'Play':'Pause';
- play.setAttribute('aria-label',film.paused?'Play video':'Pause video');
- sound.textContent=film.muted?'Enable sound':'Mute';
- sound.setAttribute('aria-label',film.muted?'Enable sound':'Mute sound');
-}
-play.addEventListener('click',()=>{if(film.paused)film.play().catch(()=>{});else film.pause()});
-sound.addEventListener('click',()=>{film.muted=!film.muted;if(!film.muted&&film.paused)film.play().catch(()=>{});sync()});
-full.addEventListener('click',async()=>{
- try{
-  if(document.fullscreenElement)await document.exitFullscreen();
-  else if(stage.requestFullscreen)await stage.requestFullscreen();
-  else if(film.webkitEnterFullscreen)film.webkitEnterFullscreen();
- }catch(e){}
-});
-document.addEventListener('fullscreenchange',()=>{full.textContent=document.fullscreenElement?'Exit fullscreen':'Fullscreen'});
-film.addEventListener('play',sync);film.addEventListener('pause',sync);film.addEventListener('volumechange',sync);
-if(matchMedia('(prefers-reduced-motion: reduce)').matches)film.pause();
-film.play().catch(sync);sync();requestAnimationFrame(paint);
-</script>
-</body>
-</html>
-
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#06101d"><title>Love in Every Letter</title><style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#06101d;color:#e0f4ff;font-family:system-ui,sans-serif}.stage{position:relative;width:100%;height:100vh;height:100dvh;overflow:hidden;display:grid;place-items:center;background:radial-gradient(ellipse,#16344a,#06101d 75%)}#ambient{position:absolute;inset:-5%;width:110%;height:110%;filter:blur(38px) brightness(.65);pointer-events:none}#film{position:relative;width:100%;height:100%;object-fit:contain;z-index:1;outline:none}.controls{position:absolute;z-index:2;right: max(16px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));display:flex;gap:8px;padding:8px;border:1px solid #80cfff55;border-radius:30px;background:#081726dd;backdrop-filter:blur(14px)}button{color:#ddf3ff;background:#ffffff0e;border:1px solid #ffffff26;border-radius:24px;padding:10px 14px;font:600 14px system-ui;cursor:pointer}button:focus-visible{outline:2px solid #91d8ff}#sound{color:#06101d;background:#9bdcff;border-color:#9bdcff}@media(prefers-reduced-motion:reduce){#ambient{display:none}}
+</style></head><body><main id="stage" class="stage" aria-label="Love in Every Letter"><canvas id="ambient" width="320" height="180" aria-hidden="true"></canvas><video id="film" src="Love-Worldwide.mp4?v=74c4ac8" playsinline autoplay muted loop preload="auto" aria-label="Pixel portrait made from characters in multilingual love translations"></video><div class="controls" aria-label="Video controls"><button id="play" type="button">Pause</button><button id="sound" type="button">Enable sound</button><button id="full" type="button">Fullscreen</button></div></main><script>
+const film=document.getElementById('film'),stage=document.getElementById('stage'),play=document.getElementById('play'),sound=document.getElementById('sound'),full=document.getElementById('full'),canvas=document.getElementById('ambient'),ctx=canvas.getContext('2d');
+function paint(){if(film.readyState>=2&&ctx&&!matchMedia('(prefers-reduced-motion:reduce)').matches){let w=canvas.width,h=canvas.height,r=Math.max(w/film.videoWidth,h/film.videoHeight),dw=film.videoWidth*r,dh=film.videoHeight*r;ctx.drawImage(film,(w-dw)/2,(h-dh)/2,dw,dh)}requestAnimationFrame(paint)}
+function sync(){play.textContent=film.paused?'Play':'Pause';sound.textContent=film.muted?'Enable sound':'Mute'}
+play.onclick=()=>{if(film.paused)film.play().catch(()=>{});else film.pause()};sound.onclick=()=>{film.muted=!film.muted;if(!film.muted&&film.paused)film.play().catch(()=>{});sync()};full.onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(stage.requestFullscreen)await stage.requestFullscreen();else if(film.webkitEnterFullscreen)film.webkitEnterFullscreen()}catch(e){}};document.onfullscreenchange=()=>full.textContent=document.fullscreenElement?'Exit fullscreen':'Fullscreen';film.onplay=sync;film.onpause=sync;film.onvolumechange=sync;if(matchMedia('(prefers-reduced-motion:reduce)').matches)film.pause();else film.play().catch(sync);sync();requestAnimationFrame(paint);
+</script></body></html>
